@@ -2,36 +2,34 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../src/Config/Database.php';
-require_once __DIR__ . '/../../src/Services/StripeService.php';
-require_once __DIR__ . '/../../src/Services/WalletService.php';
+require_once __DIR__ . '/../../src/bootstrap.php';
 
 use App\Config\Database;
+use App\Http\JsonResponse;
+use App\Repositories\TransactionRepository;
+use App\Repositories\UserRepository;
 use App\Services\StripeService;
 use App\Services\WalletService;
 
-header('Content-Type: application/json; charset=utf-8');
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['error' => 'Método no permitido. Usa POST.']);
-    exit;
-}
+JsonResponse::requireMethod('POST');
 
 try {
     $rawPayload = file_get_contents('php://input') ?: '';
     $sigHeader  = $_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '';
 
-    $stripe = new StripeService();
-    $event  = $stripe->verifyWebhookSignature($rawPayload, $sigHeader);
+    $pdo     = Database::getConnection();
+    $gateway = new StripeService();
+    $event   = $gateway->verifyWebhook($rawPayload, $sigHeader);
 
-    $wallet = new WalletService(Database::getConnection());
+    $wallet = new WalletService(
+        $pdo,
+        $gateway,
+        new TransactionRepository($pdo),
+        new UserRepository($pdo)
+    );
     $result = $wallet->handleStripeEvent($event);
 
-    http_response_code(200);
-    echo json_encode($result);
+    JsonResponse::send($result, 200);
 } catch (Throwable $e) {
-    $code = ($e->getCode() >= 400 && $e->getCode() < 600) ? $e->getCode() : 500;
-    http_response_code($code);
-    echo json_encode(['error' => $e->getMessage()]);
+    JsonResponse::fromException($e);
 }

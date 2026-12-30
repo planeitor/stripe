@@ -21,6 +21,5 @@ CREATE TABLE IF NOT EXISTS transactions (
     CONSTRAINT fk_transactions_user FOREIGN KEY (user_id) REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Usuario de prueba
 INSERT IGNORE INTO users (id, name, email, wallet_balance)
 VALUES (1, 'Usuario Demo', 'demo@plataforma.com', 0.00);

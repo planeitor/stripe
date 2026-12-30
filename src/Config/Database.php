@@ -32,7 +32,8 @@ class Database
                     PDO::ATTR_EMULATE_PREPARES   => false,
                 ]);
             } catch (PDOException $e) {
-                throw new RuntimeException('Error de conexión a la base de datos: ' . $e->getMessage(), 500, $e);
+                error_log('[DB ERROR] ' . $e->getMessage());
+                throw new RuntimeException('Error de conexión a la base de datos.', 500, $e);
             }
         }
 

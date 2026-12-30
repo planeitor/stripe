@@ -1,20 +1,20 @@
-# Dependencias de Composer (equivalente a node_modules/)
+# Dependencias
 /vendor/
 
-# Variables de entorno y secretos (sí versionamos .env.example)
+# Variables de entorno
 .env
 .env.*
 !.env.example
 
-# Cachés de herramientas PHP (equivalente a .eslintcache)
+# Herramientas PHP
 .php-cs-fixer.cache
 .phpunit.result.cache
 .phpstan.cache/
 
-# Logs y archivos temporales
+# Logs
 *.log
 
-# Editores y sistema operativo
+# Editores
 .vscode/
 .idea/
 .DS_Store

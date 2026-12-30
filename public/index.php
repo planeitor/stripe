@@ -196,7 +196,6 @@ declare(strict_types=1);
             <div class="tx-header">ID: <strong id="res-tx-id"></strong></div>
 
             <div class="grid">
-                <!-- Panel Stripe -->
                 <div class="panel">
                     <h2>Estado en Stripe (API)</h2>
                     <div class="row">
@@ -213,7 +212,6 @@ declare(strict_types=1);
                     </div>
                 </div>
 
-                <!-- Panel Billetera Local -->
                 <div class="panel">
                     <h2>Billetera Local (MySQL)</h2>
                     <div id="local-details">
